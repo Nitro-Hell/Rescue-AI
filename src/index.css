@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-command-bg: #080d18;
+  --color-command-card: #111a2b;
+  --color-emergency: #ff4655;
+  --color-electric: #38bdf8;
+  --color-safe: #22c55e;
+}
+
+:root {
+  --rx-bg: #f1f5f9;
+  --rx-bg-elevated: #e2e8f0;
+  --rx-card: #ffffff;
+  --rx-card-subtle: #f8fafc;
+  --rx-border: rgba(15, 23, 42, 0.1);
+  --rx-border-strong: rgba(15, 23, 42, 0.18);
+  --rx-text: #0f172a;
+  --rx-text-muted: #475569;
+  --rx-red: #dc2626;
+  --rx-red-soft: rgba(220, 38, 38, 0.1);
+  --rx-blue: #0284c7;
+  --rx-blue-soft: rgba(2, 132, 199, 0.1);
+  --rx-green: #16a34a;
+  --rx-green-soft: rgba(22, 163, 74, 0.12);
+  --rx-amber: #d97706;
+  --rx-amber-soft: rgba(217, 119, 6, 0.12);
+  --rx-glass: rgba(255, 255, 255, 0.85);
+}
+
+.dark {
+  --rx-bg: #080d18;
+  --rx-bg-elevated: #0d1525;
+  --rx-card: #111a2b;
+  --rx-card-subtle: #0e1626;
+  --rx-border: rgba(148, 163, 184, 0.14);
+  --rx-border-strong: rgba(56, 189, 248, 0.35);
+  --rx-text: #f8fafc;
+  --rx-text-muted: #94a3b8;
+  --rx-red: #ff4655;
+  --rx-red-soft: rgba(255, 70, 85, 0.14);
+  --rx-blue: #38bdf8;
+  --rx-blue-soft: rgba(56, 189, 248, 0.12);
+  --rx-green: #22c55e;
+  --rx-green-soft: rgba(34, 197, 94, 0.14);
+  --rx-amber: #f59e0b;
+  --rx-amber-soft: rgba(245, 158, 11, 0.14);
+  --rx-glass: rgba(17, 26, 43, 0.78);
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+html[data-text-size="compact"] {
+  font-size: 15px;
+}
+
+html[data-text-size="default"] {
+  font-size: 16px;
+}
+
+html[data-text-size="large"] {
+  font-size: 18px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--rx-bg);
+  color: var(--rx-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.rx-surface {
+  background-color: var(--rx-card);
+  border: 1px solid var(--rx-border);
+}
+
+.rx-surface-glass {
+  background-color: var(--rx-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--rx-border);
+}
+
+.rx-surface-subtle {
+  background-color: var(--rx-card-subtle);
+  border: 1px solid var(--rx-border);
+}
+
+.rx-divider {
+  border-color: var(--rx-border);
+}
+
+.rx-focus:focus-visible {
+  outline: 2px solid var(--rx-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes rxFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rx-animate-in {
+  animation: rxFadeUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle tactical grid pattern for hero and visual fallback surfaces */
+.rx-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+html:not(.dark) .rx-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(2, 132, 199, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 132, 199, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
