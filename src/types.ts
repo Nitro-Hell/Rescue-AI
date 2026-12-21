@@ -1,5 +1,6 @@
 export type AppView =
   | 'landing'
+  | 'cover'
   | 'dashboard'
   | 'disasters'
   | 'guides'

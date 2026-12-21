@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
   BookOpen,
+  FileImage,
   Globe,
   HelpCircle,
   Home,
@@ -25,6 +26,7 @@ import type {
 import { STRINGS } from './data/translations';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { LandingView } from './components/LandingView';
+import { CoverPageView } from './components/CoverPageView';
 import { DashboardView } from './components/DashboardView';
 import { DisasterCenterView } from './components/DisasterCenterView';
 import { SafetyGuidesView } from './components/SafetyGuidesView';
@@ -36,6 +38,7 @@ import { SettingsView } from './components/SettingsView';
 
 const VALID_VIEWS: AppView[] = [
   'landing',
+  'cover',
   'dashboard',
   'disasters',
   'guides',
@@ -144,6 +147,16 @@ export default function App() {
     );
   }
 
+  if (view === 'cover') {
+    return (
+      <CoverPageView
+        language={language}
+        onChangeLanguage={setLanguage}
+        onNavigate={navigate}
+      />
+    );
+  }
+
   const navItems: { id: AppView; label: string; icon: typeof LayoutDashboard }[] = [
     { id: 'dashboard', label: t.nav.dashboard, icon: LayoutDashboard },
     { id: 'disasters', label: t.nav.disasters, icon: Shield },
@@ -152,6 +165,7 @@ export default function App() {
     { id: 'simulator', label: t.nav.simulator, icon: PlayCircle },
     { id: 'contacts', label: t.nav.contacts, icon: PhoneCall },
     { id: 'quiz', label: t.nav.quiz, icon: HelpCircle },
+    { id: 'cover', label: t.nav.cover, icon: FileImage },
     { id: 'settings', label: t.nav.settings, icon: Settings },
   ];
 

@@ -112,6 +112,7 @@ export function LandingView({ t, language, theme, onNavigate }: LandingViewProps
                 ['simulator', t.nav.simulator],
                 ['quiz', t.nav.quiz],
                 ['contacts', t.nav.contacts],
+                ['cover', t.nav.cover],
                 ['settings', t.nav.settings],
               ] as [AppView, string][]
             ).map(([view, label]) => (
@@ -318,6 +319,9 @@ export function LandingView({ t, language, theme, onNavigate }: LandingViewProps
           <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-[var(--rx-text-muted)]">
             <button type="button" onClick={() => handleNav('dashboard')} className="hover:text-[var(--rx-text)] cursor-pointer">
               {t.nav.dashboard}
+            </button>
+            <button type="button" onClick={() => handleNav('cover')} className="hover:text-[var(--rx-text)] cursor-pointer">
+              {t.nav.cover}
             </button>
             <button type="button" onClick={() => handleNav('assistant')} className="hover:text-[var(--rx-text)] cursor-pointer">
               {t.nav.assistant}

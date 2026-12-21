@@ -13,6 +13,7 @@ export interface UIStrings {
     contacts: string;
     quiz: string;
     settings: string;
+    cover: string;
     openDashboard: string;
     menu: string;
     close: string;
@@ -199,6 +200,7 @@ export const STRINGS: Record<Language, UIStrings> = {
       contacts: 'Contacts',
       quiz: 'Quiz',
       settings: 'Settings',
+      cover: 'Cover Page',
       openDashboard: 'Explore Dashboard',
       menu: 'Menu',
       close: 'Close',
@@ -453,6 +455,7 @@ export const STRINGS: Record<Language, UIStrings> = {
       contacts: 'संपर्क',
       quiz: 'क्विज़',
       settings: 'सेटिंग्स',
+      cover: 'कवर पेज',
       openDashboard: 'डैशबोर्ड खोलें',
       menu: 'मेनू',
       close: 'बंद करें',
